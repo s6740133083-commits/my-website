@@ -1,0 +1,65 @@
+<link rel="stylesheet" href="style.css">
+<div class="container">
+  <header class="header">
+    <div class="hospital-icon">🏥</div>
+    <h1>Smart Queue</h1>
+    <p>ระบบวิเคราะห์และจัดการแถวคอยอัจฉริยะ</p>
+    <span class="subtitle">OUTPATIENT QUEUE ANALYSIS</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. กำหนดข้อมูลระบบ</h2>
+      <p class="description">กรอกข้อมูลเพื่อวิเคราะห์ระบบลงทะเบียนผู้ป่วยนอก</p>
+
+      <div class="input-grid">
+        <div class="field">
+          <label for="lambda">อัตราการมาถึง (คน/ชั่วโมง)</label>
+          <input id="lambda" type="number" min="0.01" step="0.01" value="30">
+        </div>
+        <div class="field">
+          <label for="mu">อัตราการให้บริการต่อช่อง (คน/ชั่วโมง)</label>
+          <input id="mu" type="number" min="0.01" step="0.01" value="15">
+        </div>
+        <div class="field">
+          <label for="maxCounter">จำนวนช่องบริการสูงสุด</label>
+          <input id="maxCounter" type="number" min="1" max="30" step="1" value="6">
+        </div>
+        <div class="field">
+          <label for="serviceCost">ต้นทุนต่อช่องบริการ (บาท/ชั่วโมง)</label>
+          <input id="serviceCost" type="number" min="0" step="0.01" value="100">
+        </div>
+        <div class="field">
+          <label for="waitCost">ต้นทุนเวลารอ (บาท/คน/นาที)</label>
+          <input id="waitCost" type="number" min="0" step="0.01" value="1">
+        </div>
+      </div>
+
+      <button id="calculateBtn" class="primary-btn">คำนวณและวิเคราะห์ระบบ</button>
+      <button id="resetBtn" class="reset-btn">ล้างข้อมูล</button>
+    </section>
+
+    <section class="card">
+      <h2>2. ผลการวิเคราะห์</h2>
+      <div id="results" class="empty">กรุณากรอกข้อมูลและกดปุ่มคำนวณ</div>
+    </section>
+
+    <section class="card">
+      <h2>3. เปรียบเทียบจำนวนช่องบริการ</h2>
+      <div id="comparison" class="table-wrapper">
+        <p class="empty">รอผลการคำนวณ</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4. สรุปผลการวิเคราะห์</h2>
+      <div id="summary" class="empty">รอผลการคำนวณ</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>โครงงานคณิตศาสตร์ Smart Queue</p>
+    <p>แบบจำลองเพื่อการศึกษา ไม่ใช่ระบบจัดคิวโรงพยาบาลจริง</p>
+  </footer>
+</div>
+<script src="script.js"></script>
